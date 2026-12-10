@@ -1,0 +1,20 @@
+// Proyecto 1 · Medidas DAX (tabla DetalleVentas)
+
+Ingresos =
+SUMX ( DetalleVentas, DetalleVentas[Cantidad] * DetalleVentas[PrecioUnitario] )
+
+Numero Ventas =
+DISTINCTCOUNT ( DetalleVentas[VentaID] )
+
+Ticket Promedio =
+DIVIDE ( [Ingresos], [Numero Ventas] )
+
+Ingresos Mes Anterior =
+CALCULATE ( [Ingresos], DATEADD ( Calendario[Date], -1, MONTH ) )
+
+Variacion % =
+DIVIDE ( [Ingresos] - [Ingresos Mes Anterior], [Ingresos Mes Anterior] )
+
+// Tabla y columna auxiliares
+// Calendario = CALENDAR ( DATE ( 2026, 1, 1 ), DATE ( 2026, 12, 31 ) )
+// Calendario[Mes] = FORMAT ( Calendario[Date], "yyyy-MM" )
