@@ -63,7 +63,7 @@ Medidas DAX: [`powerbi/medidas.dax`](powerbi/medidas.dax)
 
 **Tablero:** indicadores generales, ingresos por categoría, ingresos por cliente, tendencia mensual frente al mes anterior y segmentadores por categoría y ciudad.
 
-<!-- Agrega aquí la captura del tablero: ![Tablero](img/tablero.png) -->
+![Tablero de ventas en Power BI, estilo informe estadístico](img/tablero.png)
 
 ## Resultados (validados SQL = Power BI)
 
