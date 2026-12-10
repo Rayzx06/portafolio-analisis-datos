@@ -1,0 +1,4 @@
+,MAE,RMSE,MAPE
+Holt-Winters,655.7658,936.6924,3.1464
+Ingenuo estacional,1368.2758,1569.597,6.4996
+Media móvil (3 meses),1715.9133,2021.5102,8.288

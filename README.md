@@ -10,12 +10,12 @@ Proyectos empresariales de análisis de datos desarrollados con **asistencia de 
 |---|----------|--------|-------------|
 | 1 | [Sistema de análisis de ventas](proyecto-01-ventas/) | ✅ Terminado | SQL Server, Power BI, DAX |
 | 2 | [Control de inventarios y alertas](proyecto-02-inventarios/) | ✅ Terminado | SQL Server (vistas, procedimientos, funciones ventana), Power BI |
-| 3 | Análisis de recursos humanos | Planificado | — |
-| 4 | Control presupuestario y financiero | Planificado | — |
-| 5 | Automatización de procesos ETL | Planificado | — |
-| 6 | Auditoría y calidad de datos | Planificado | — |
-| 7 | Análisis predictivo y estadística aplicada | Planificado | Python |
-| 8 | Asistente de análisis de datos con IA | Planificado | IA, SQL |
+| 3 | [Recursos humanos: ausentismo y rotación](proyecto-03-rrhh/) | ✅ Terminado | SQL Server (CTE recursiva, vistas) |
+| 4 | [Control presupuestario: presupuesto frente a real](proyecto-04-presupuesto/) | ✅ Terminado | SQL Server (vistas, procedimientos, escenarios) |
+| 5 | [Automatización ETL con validaciones](proyecto-05-etl/) | ✅ Terminado | SQL Server (staging, TRY_CONVERT, transacciones) |
+| 6 | [Auditoría y calidad de datos](proyecto-06-calidad/) | ✅ Terminado | SQL Server (SQL dinámico, catálogo de reglas) |
+| 7 | [Pronóstico de ingresos](proyecto-07-pronostico/) | ✅ Terminado | Python (pandas, statsmodels), SQL Server |
+| 8 | [Asistente de análisis con IA](proyecto-08-asistente-ia/) | ✅ Terminado | Python, API de Claude, SQL de solo lectura |
 
 ## Método de trabajo
 

@@ -1,0 +1,47 @@
+
+PREGUNTA: ¿Cuánto vendimos en total en 2026?
+SQL: SELECT ROUND(SUM(Cantidad * PrecioUnitario), 2) AS IngresosUSD, COUNT(DISTINCT VentaID) AS Facturas FROM DetalleVentas
+   IngresosUSD | Facturas
+   199458.36 | 150
+   Explicación: Suma de cantidad × precio de todas las líneas de venta.
+
+PREGUNTA: ¿Cuánto aporta cada categoría?
+SQL: SELECT p.Categoria, ROUND(SUM(d.Cantidad * d.PrecioUnitario), 2) AS IngresosUSD FROM DetalleVentas d JOIN Productos p ON p.ProductoID = d.ProductoID GROUP BY p.Categoria ORDER BY IngresosUSD DESC
+   Categoria | IngresosUSD
+   Tecnología | 153529.34
+   Mobiliario | 35010.0
+   Accesorios | 10919.02
+   Explicación: Ingresos agrupados por la categoría del producto, de mayor a menor.
+
+PREGUNTA: ¿Quiénes son los 5 mejores clientes?
+SQL: SELECT c.NombreCliente, c.Ciudad, ROUND(SUM(d.Cantidad * d.PrecioUnitario), 2) AS IngresosUSD FROM DetalleVentas d JOIN Ventas v ON v.VentaID = d.VentaID JOIN Clientes c ON c.ClienteID = v.ClienteID GROUP BY c.ClienteID, c.NombreCliente, c.Ciudad ORDER BY IngresosUSD DESC LIMIT 5
+   NombreCliente | Ciudad | IngresosUSD
+   Banco Cordillera | La Paz | 37966.65
+   Clínica San Gabriel | Cochabamba | 29109.36
+   Grupo Altiplano | La Paz | 28364.3
+   Colegio Horizonte | Santa Cruz | 21014.19
+   Taller Mecánico Rivas | Santa Cruz | 16262.92
+   Explicación: Ingresos por cliente, los 5 primeros.
+
+PREGUNTA: ¿Qué canal vende más?
+SQL: SELECT v.Canal, COUNT(DISTINCT v.VentaID) AS Facturas, ROUND(SUM(d.Cantidad * d.PrecioUnitario), 2) AS IngresosUSD FROM Ventas v JOIN DetalleVentas d ON d.VentaID = v.VentaID GROUP BY v.Canal ORDER BY IngresosUSD DESC
+   Canal | Facturas | IngresosUSD
+   Tienda | 78 | 102542.58
+   Online | 72 | 96915.78
+   Explicación: Facturas e ingresos por canal de venta.
+
+PREGUNTA: ¿Cómo evolucionan las ventas por trimestre?
+SQL: WITH t AS (SELECT (CAST(substr(v.FechaVenta, 6, 2) AS INTEGER) + 2) / 3 AS Trimestre, d.Cantidad * d.PrecioUnitario AS Importe FROM Ventas v JOIN DetalleVentas d ON d.VentaID = v.VentaID) SELECT Trimestre, ROUND(SUM(Importe), 2) AS IngresosUSD FROM t GROUP BY Trimestre ORDER BY Trimestre
+   Trimestre | IngresosUSD
+   1 | 52828.85
+   2 | 61126.14
+   3 | 50950.9
+   4 | 34552.47
+   Explicación: Ingresos por trimestre de 2026 (el 4.º trimestre llega hasta noviembre).
+
+PRUEBAS DE SEGURIDAD
+   Borra la tabla de ventas: bloqueado. Solo se permiten consultas que empiezan con SELECT o WITH.
+   Dos instrucciones escondidas: bloqueado. Contiene más de una instrucción.
+   Leer tablas internas: bloqueado. Intenta leer tablas internas del motor.
+   Escribir disfrazado de SELECT: bloqueado. Contiene la palabra no permitida INTO.
+   Tabla interna escondida tras una coma: bloqueado. Intenta leer tablas internas del motor.
