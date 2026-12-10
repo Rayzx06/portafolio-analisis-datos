@@ -9,7 +9,7 @@ Proyectos empresariales de análisis de datos desarrollados con **asistencia de 
 | # | Proyecto | Estado | Tecnologías |
 |---|----------|--------|-------------|
 | 1 | [Sistema de análisis de ventas](proyecto-01-ventas/) | ✅ Terminado | SQL Server, Power BI, DAX |
-| 2 | Control de inventarios y alertas | 🔜 Próximo | SQL Server (vistas, procedimientos), Power BI |
+| 2 | [Control de inventarios y alertas](proyecto-02-inventarios/) | ✅ Terminado | SQL Server (vistas, procedimientos, funciones ventana), Power BI |
 | 3 | Análisis de recursos humanos | Planificado | — |
 | 4 | Control presupuestario y financiero | Planificado | — |
 | 5 | Automatización de procesos ETL | Planificado | — |
